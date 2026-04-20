@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Clyde & Bonnie - Anti-Agence site web, Bruxelles</title>
+
+<style>
+  @font-face {
+    font-family: 'Bazar';
+    src: url('Source/Fonts/Bazar-Regular.woff2') format('woff2'),
+         url('Source/Fonts/Bazar-Regular.woff') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding-top: 70px;
+    background-color: #000;
+    color: #fff;
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 70px;
+    background-color: rgba(17,17,17,0.95);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 100;
+  }
+  nav .f-brand img { height: 30px; width: auto; display: block; }
+
+  .menu-toggle {
+    width: 30px; height: 24px;
+    cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between;
+    user-select: none; padding: 2px 0;
+    z-index: 200; position: relative;
+  }
+  .menu-toggle div {
+    background-color: #fff; height: 3px; border-radius: 2px;
+    transition: all 0.3s ease; transform-origin: center;
+  }
+  .menu-toggle.open div:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+  .menu-toggle.open div:nth-child(2) { opacity: 0; }
+  .menu-toggle.open div:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+  /* ─── MENU (hors <nav>) ───────────────────── */
+  #main-menu {
+    position: fixed;
+    top: 70px; left: 0; right: 0; bottom: 52px;
+    background-color: #111;
+    overflow-y: auto;
+    z-index: 500;
+    display: none;
+  }
+  #main-menu.open { display: block; }
+  #main-menu ul { list-style: none; margin: 0; padding: 0; display: block; }
+  #main-menu ul li {
+    display: block; margin: 0; padding: 0;
+    border-bottom: 1px solid #333;
+  }
+  #main-menu ul li a {
+    display: block; width: 100%;
+    padding: 1rem 1.5rem;
+    font-family: 'Bazar', serif;
+    font-size: 1.25rem; font-weight: 400;
+    letter-spacing: 0.05em;
+    color: #fff; text-decoration: none;
+    transition: color 0.15s, background-color 0.15s;
+    cursor: pointer;
+  }
+  #main-menu ul li a:hover { color: #2affd8; background-color: #1a1a1a; }
+  #main-menu ul li a.nav-contact { color: #6d28d9; }
+  #main-menu ul li a.nav-contact:hover { color: #2affd8; background-color: #1a1a1a; }
+
+  /* ─── UTILITAIRES ─────────────────────────── */
+  .sec-tag {
+    display: block;
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: #6d28d9; margin-bottom: 1rem;
+  }
+  .divider { border: none; border-top: 1px solid #222; margin: 0; }
+
+  /* ─── HERO ───────────────────────────────── */
+  .hero {
+    padding: 5rem 1.5rem 4rem;
+    border-bottom: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  h1.hero-title {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    line-height: 1.0;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0;
+    padding: 0;
+  }
+  h1.hero-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+  }
+  h1.hero-title .solid { color: #fff; }
+
+  .hero-sub {
+    max-width: 640px;
+  }
+  .hero-sub h2 {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2affd8;
+    margin: 0 0 1rem 0;
+    padding: 0;
+  }
+  .hero-sub p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.8;
+    margin: 0 0 2rem 0;
+    padding: 0;
+  }
+
+  /* ─── CTA BUTTON ──────────────────────────── */
+  .cta-btn {
+    display: inline-block;
+    background-color: #6d28d9; color: #fff;
+    font-family: 'Bazar', serif; font-weight: 400;
+    font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.9rem 2.5rem;
+    border: none; border-radius: 0; text-decoration: none;
+    box-shadow: 0 0 24px rgba(109,40,217,0.5);
+    transition: background-color 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .cta-btn:hover {
+    background-color: #5b21b6;
+    box-shadow: 0 0 40px rgba(109,40,217,0.8);
+  }
+
+  /* ─── SECTIONS GÉNÉRALES ──────────────────── */
+  .section {
+    padding: 5rem 1.5rem;
+    border-bottom: 1px solid #222;
+  }
+
+  h2.s-title {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.5vw, 4rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 0 0 1.5rem 0;
+    padding: 0;
+  }
+  h2.s-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1px #fff;
+  }
+  h2.s-title .solid { color: #fff; }
+
+  .s-lead {
+    max-width: 680px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.95rem;
+    color: #aaa;
+    line-height: 1.85;
+    margin: 0 0 3rem 0;
+    padding: 0;
+  }
+
+  /* ─── ÉTAPES ──────────────────────────────── */
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: #222;
+    border: 1px solid #222;
+    margin-bottom: 0;
+  }
+  @media (min-width: 768px) {
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+  .step {
+    background: #000;
+    padding: 2.5rem 2rem;
+  }
+  .step-num {
+    font-family: 'Bazar', serif;
+    font-size: 3rem;
+    color: #1a1a1a;
+    line-height: 1;
+    margin: 0 0 1rem 0;
+    display: block;
+  }
+  .step h3 {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin: 0 0 1rem 0;
+    padding: 0;
+  }
+  .step p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.75;
+    margin: 0; padding: 0;
+  }
+
+  /* ─── IMAGE ───────────────────────────────── */
+  .image-wrapper { margin: 0; padding: 0; }
+  .image-wrapper img { width: 100%; height: auto; display: block; }
+
+  /* ─── FEATURES LIST ───────────────────────── */
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid #222;
+    margin-bottom: 2.5rem;
+  }
+  .feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 2rem;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-bullet {
+    font-family: 'Bazar', serif;
+    font-size: 1.5rem;
+    color: #2affd8;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+    line-height: 1;
+  }
+  .feature-content h3 {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #fff;
+    margin: 0 0 0.5rem 0;
+    padding: 0;
+  }
+  .feature-content p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem;
+    color: #777;
+    line-height: 1.75;
+    margin: 0; padding: 0;
+  }
+
+  .s-tagline {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #fff;
+    margin: 0 0 2rem 0;
+    padding: 0;
+    border-left: 3px solid #6d28d9;
+    padding-left: 1rem;
+  }
+
+  /* ─── FOOTER SECTION (H2 final) ──────────── */
+  .footer-h2-section {
+    padding: 5rem 1.5rem;
+    border-bottom: 1px solid #222;
+  }
+  .footer-h2-section h2 {
+    font-family: 'Bazar', serif;
+    font-weight: 400;
+    font-size: clamp(2rem, 5vw, 5rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0;
+    padding: 0;
+    color: #fff;
+  }
+  .footer-h2-section h2 .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+  }
+
+  /* ─── FOOTER ──────────────────────────────── */
+  footer {
+    width: 100%;
+    padding: 24px 1.5rem calc(52px + 24px);
+    display: flex; flex-wrap: wrap; flex-direction: column; gap: 16px;
+    border-top: 1px solid #222;
+    background-color: #000;
+    box-sizing: border-box;
+  }
+  .f-brand { display: flex; align-items: center; }
+  .f-brand img { height: 22px; width: auto; display: block; }
+  .f-links ul {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .f-links ul li { margin: 0; padding: 0; }
+  .f-links ul li a {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #555; text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .f-links ul li a:hover,
+  .f-links ul li a:focus { color: #2affd8; outline: none; }
+  .f-copy {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px; color: #333;
+    border-top: 1px solid #1a1a1a; padding-top: 16px; margin-top: 4px;
+  }
+  @media (min-width: 768px) {
+    footer { flex-direction: row; align-items: center; padding: 24px 2rem calc(52px + 24px); }
+    .f-brand { flex: 0 0 auto; margin-right: 2rem; }
+    .f-links { flex: 1 1 auto; }
+    .f-copy { flex: 0 0 auto; margin-top: 0; border-top: none; padding-top: 0; }
+  }
+
+  /* ─── MARVIN ──────────────────────────────── */
+  .marvin-wrap {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 15000;
+    display: flex; flex-direction: column; align-items: stretch;
+  }
+  .marvin-window {
+    width: 100%; height: 420px;
+    background: #0d0d0d; border-top: 1px solid #2a2a2a;
+    display: flex; flex-direction: column; overflow: hidden;
+    opacity: 0; pointer-events: none;
+    transform: translateY(100%);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .marvin-window.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .marvin-header {
+    background: #000; color: #fff;
+    font-family: 'Bazar', serif; font-size: 1rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 12px 16px; border-bottom: 1px solid #222;
+    display: flex; align-items: center; justify-content: space-between;
+    user-select: none; flex-shrink: 0;
+  }
+  .marvin-header-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #6d28d9; box-shadow: 0 0 6px #6d28d9;
+  }
+  .marvin-messages {
+    flex: 1; padding: 14px 16px; overflow-y: auto;
+    color: #ccc; font-family: 'DM Mono', monospace;
+    font-size: 0.85rem; line-height: 1.6; background: #0d0d0d;
+  }
+  .marvin-messages p { margin: 6px 0; padding: 0; }
+  .marvin-msg-user { color: #fff; text-align: right; }
+  .marvin-messages::-webkit-scrollbar { width: 4px; }
+  .marvin-messages::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+  .marvin-input-area {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 16px; background: #000;
+    border-top: 1px solid #222; flex-shrink: 0;
+  }
+  .marvin-input {
+    flex: 1; background: #111; border: 1px solid #333;
+    border-radius: 4px; padding: 8px 12px;
+    font-family: 'DM Mono', monospace; font-size: 0.85rem;
+    color: #ddd; outline: none; transition: border-color 0.2s;
+  }
+  .marvin-input:focus { border-color: #6d28d9; }
+  .marvin-input::placeholder { color: #555; }
+  .marvin-send {
+    background: #6d28d9; border: none; border-radius: 4px;
+    width: 32px; height: 32px; display: flex; align-items: center;
+    justify-content: center; color: #fff; font-size: 1rem;
+    cursor: pointer; flex-shrink: 0; transition: background-color 0.2s;
+  }
+  .marvin-send:hover { background: #7e3ff2; }
+  .marvin-pill {
+    display: flex; align-items: center; gap: 12px;
+    background: #111; border-top: 1px solid #6d28d9;
+    padding: 10px 16px; cursor: pointer; user-select: none;
+    transition: background-color 0.2s; width: 100%;
+  }
+  .marvin-pill:hover { background: #1a1a1a; }
+  @keyframes marvin-pulse {
+    0%   { box-shadow: 0 0 0 0    rgba(59,130,246,0.7); }
+    60%  { box-shadow: 0 0 0 10px rgba(59,130,246,0);   }
+    100% { box-shadow: 0 0 0 0    rgba(59,130,246,0);   }
+  }
+  .marvin-pill-m {
+    background: radial-gradient(circle at 40% 35%, #60a5fa, #1d4ed8 60%, #1e3a8a);
+    color: #fff; font-family: 'Bazar', serif; font-size: 0.95rem;
+    width: 32px; height: 32px; border-radius: 50%; border: none;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; animation: marvin-pulse 2s ease-out infinite;
+  }
+  .marvin-pill-input {
+    flex: 1; background: transparent; border: none;
+    border-bottom: 1px solid #2a2a2a; padding: 4px 0;
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: #555; outline: none; pointer-events: none;
+  }
+  .marvin-pill-input::placeholder { color: #444; }
+  .marvin-pill-arrow { font-size: 14px; color: #6d28d9; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────── -->
+<nav>
+  <div class="f-brand">
+    <img src="Images/Clyde-and-bonnie-agency.png" />
+  </div>
+  <div class="menu-toggle" id="menuToggle" aria-label="Toggle menu" role="button" tabindex="0">
+    <div></div><div></div><div></div>
+  </div>
+</nav>
+
+<!-- Menu hors <nav> = hover garanti -->
+<div id="main-menu" role="dialog" aria-label="Menu principal">
+  <ul>
+    <li><a href="Index.html">HOME</a></li>
+    <li><a href="#">ABOUT</a></li>
+    <li><a href="#">AI &amp; WEB</a></li>
+    <li><a href="#">GEO</a></li>
+    <li><a href="#">SEO</a></li>
+    <li><a href="">AI WEBSITE</a></li>
+    <li><a href="#">GOOGLE ADS</a></li>
+    <li><a href="#">SOCIAL MEDIA</a></li>
+    <li><a href="#" class="nav-contact">CONTACT →</a></li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <span class="sec-tag">Création de site web · Bruxelles</span>
+
+  <h1 class="hero-title">
+    <span class="outline">MIEUX QU'UNE AGENCE,</span><br>
+    <span class="solid">UN SERVICE<br>PERSONNALISÉ<br>POUR VOTRE<br>SITE WEB.</span>
+  </h1>
+
+  <div class="hero-sub">
+    <h2>Créateur site web</h2>
+    <p>
+      Ne cherchez plus, votre prochain projet commence ici.<br><br>
+      Nous concevons des sites web pilotés par l'IA. Moins de friction, plus de performance.
+      Zéro abonnement. Zéro template générique. Un service digital conçu pour générer du résultat,
+      alliant la rapidité de notre IA Marvin, et optimisé par des experts en stratégie digitale.
+    </p>
+    <a href="#" class="cta-btn">Créer mon site web</a>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION PROCESSUS
+═══════════════════════════════════════════ -->
+<section class="section">
+  <span class="sec-tag">Comment ça marche</span>
+  <h2 class="s-title">
+    <span class="outline">VOTRE SITE WEB,</span><br>
+    <span class="solid">DE L'IDÉE AU<br>RÉSULTAT CONCRET</span>
+  </h2>
+
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <h3>Le Prompt stratégique</h3>
+      <p>
+        Vous décrivez vos besoins à notre IA — Marvin. En quelques minutes,
+        l'architecture technique et visuelle de votre site est générée.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <h3>L'ajustement par nos professionnels</h3>
+      <p>
+        Nos experts analysent le rendu. Nous peaufinons le design, ajustons le storytelling
+        et vérifions chaque point de performance technique.
+      </p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <h3>Collaboration et validation finale</h3>
+      <p>
+        Vous échangez directement avec nous. Vous gardez le contrôle total sur l'identité
+        de votre marque, nous apportons la maîtrise technique pour peaufiner les détails.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     IMAGE
+═══════════════════════════════════════════ -->
+<div class="image-wrapper">
+  <img src="Images/Les_experts_derriere_le_robot.jpg" alt="Les experts derrière le robot" />
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SECTION ÉQUIPE
+═══════════════════════════════════════════ -->
+<section class="section">
+  <span class="sec-tag">Notre approche</span>
+  <h2 class="s-title">
+    <span class="solid">DEUX EXPERTS.<br>UN ROBOT.<br></span>
+    <span class="outline">UN SEUL OBJECTIF :</span><br>
+    <span class="solid">QUE TON SITE SOIT PERFORMANT.</span>
+  </h2>
+  <p class="s-lead">
+    Nous avons fusionné la puissance de l'intelligence artificielle avec la rigueur du
+    marketing de terrain. Là où l'algorithme s'arrête, l'expertise humaine de nos
+    spécialistes prend le relais pour garantir un résultat professionnel.
+  </p>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     SECTION FEATURES
+═══════════════════════════════════════════ -->
+<section class="section" style="padding-top: 0;">
+  <span class="sec-tag">Ce qu'on livre</span>
+  <h2 class="s-title" style="margin-bottom: 2.5rem;">
+    <span class="outline">L'IA POSE LES FONDATIONS,</span><br>
+    <span class="solid">NOS EXPERTS BÂTISSENT<br>VOTRE SUCCÈS</span>
+  </h2>
+
+  <div class="features">
+    <div class="feature-item">
+      <span class="feature-bullet">→</span>
+      <div class="feature-content">
+        <h3>Optimisation conversion</h3>
+        <p>Une structure pensée pour transformer vos visiteurs en clients.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-bullet">→</span>
+      <div class="feature-content">
+        <h3>SEO de précision</h3>
+        <p>Un contenu calibré pour dominer les moteurs de recherche.</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="feature-bullet">→</span>
+      <div class="feature-content">
+        <h3>Maintenance active</h3>
+        <p>Nous gérons les mises à jour techniques pour vous.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="s-lead">
+    Grâce à l'alliance entre la rapidité de l'IA et la finesse stratégique de Clyde &amp; Bonnie,
+    vous obtenez un outil de vente prêt à l'emploi en un temps record.
+  </p>
+
+  <p class="s-tagline">Ne laissez plus votre business au hasard du code.</p>
+
+  <a href="#" class="cta-btn">Créer mon site web</a>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     H2 FINAL — SIGNATURE
+═══════════════════════════════════════════ -->
+<div class="footer-h2-section">
+  <h2>
+    <span class="outline">CLYDE &amp; BONNIE</span><br>
+    <span style="color:#fff; font-family:'Bazar',serif; font-weight:400;">ANTI-AGENCE SITE WEB,<br>BRUXELLES</span>
+  </h2>
+</div>
+
+<!-- ─── MARVIN ─────────────────────────────────── -->
+<div class="marvin-wrap" aria-label="Chatbot Marvin">
+  <div class="marvin-window" id="marvinWindow" role="region" aria-hidden="true">
+    <div class="marvin-header">
+      <span>Marvin</span>
+      <div class="marvin-header-dot"></div>
+    </div>
+    <div class="marvin-messages" id="marvinMessages" tabindex="0">
+      <p class="marvin-msg-bot">Hi! How can I help you today?</p>
+    </div>
+    <div class="marvin-input-area">
+      <input type="text" id="marvinInput" class="marvin-input" placeholder="Ask Marvin anything..." autocomplete="off" aria-label="Message input" />
+      <button class="marvin-send" aria-label="Send message">↑</button>
+    </div>
+  </div>
+  <div class="marvin-pill" id="marvinToggle" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle chat">
+    <div class="marvin-pill-m">M</div>
+    <input class="marvin-pill-input" type="text" placeholder="Ask Marvin anything..." tabindex="-1" readonly />
+    <span class="marvin-pill-arrow">↑</span>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="f-brand">
+    <img src="Source/Images/Clyde-and-bonnie-agency.png" alt="Clyde and Bonnie" />
+  </div>
+  <div class="f-links">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ai-web.html">AI &amp; Web</a></li>
+      <li><a href="geo.html">GEO</a></li>
+      <li><a href="seo.html">SEO</a></li>
+      <li><a href="#">AI Website</a></li>
+      <li><a href="google-ads.html">Google Ads</a></li>
+      <li><a href="social.html">Social Media</a></li>
+      <li><a href="contact.html">Contact →</a></li>
+    </ul>
+  </div>
+  <div class="f-copy">Cantersteen 12, 1000 Brussels · VAT BE0807.698.016 · © Clyde and Bonnie SRL 2026</div>
+</footer>
+
+<script>
+  // Menu
+  const menuToggle = document.getElementById('menuToggle');
+  const mainMenu   = document.getElementById('main-menu');
+  menuToggle.addEventListener('click', () => {
+    menuToggle.classList.toggle('open');
+    mainMenu.classList.toggle('open');
+  });
+  menuToggle.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); menuToggle.click(); }
+  });
+
+  // Marvin
+  const toggleBtn  = document.getElementById('marvinToggle');
+  const chatWindow = document.getElementById('marvinWindow');
+  const input      = document.getElementById('marvinInput');
+  const sendBtn    = document.querySelector('.marvin-send');
+  const messages   = document.getElementById('marvinMessages');
+
+  function toggleChat() {
+    const isOpen = chatWindow.classList.toggle('open');
+    toggleBtn.setAttribute('aria-pressed', String(isOpen));
+    chatWindow.setAttribute('aria-hidden', String(!isOpen));
+    if (isOpen) { input.focus(); messages.scrollTop = messages.scrollHeight; }
+  }
+  toggleBtn.addEventListener('click', toggleChat);
+  toggleBtn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleChat(); }
+  });
+
+  function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    const p = document.createElement('p');
+    p.className = 'marvin-msg-user';
+    p.textContent = text;
+    messages.appendChild(p);
+    input.value = '';
+    input.focus();
+    messages.scrollTop = messages.scrollHeight;
+    setTimeout(() => {
+      const reply = document.createElement('p');
+      reply.className = 'marvin-msg-bot';
+      reply.textContent = "Thanks for your message! We'll get back to you.";
+      messages.appendChild(reply);
+      messages.scrollTop = messages.scrollHeight;
+    }, 1000);
+  }
+  sendBtn.addEventListener('click', sendMessage);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); sendMessage(); }
+  });
+</script>
+
+</body>
+</html>
